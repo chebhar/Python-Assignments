@@ -1,0 +1,12 @@
+
+define user ask about agriculture schemes
+  "What subsidies are available for farmers?"
+  "Which schemes support seed production?"
+  "How can farmers apply for agricultural assistance?"
+
+define bot greet
+  "Hello! I can help you understand Tamil Nadu Government Agriculture Schemes."
+
+define flow
+  user ask about agriculture schemes
+  bot greet

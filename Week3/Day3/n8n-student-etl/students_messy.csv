@@ -1,0 +1,21 @@
+name,email,course,status,enrolled_date
+  JOHN MATHEW  ,JOHN.MATHEW@example.com , Python ,ENROLLED,12-01-2025
+Priya S, priya.s@example.com,machine learning,enrolled ,15-01-2025
+ Ravi Kumar,RAVI.KUMAR@example.com,PYTHON,Enrolled,20-01-2025
+Anitha R ,anitha.r@example.com , Data Science ,COMPLETED,22-01-2025
+Karthik,karthik@example.com,python,enrolled,02-02-2025
+Deepa M,deepa.m@example.com,Machine Learning, Enrolled,05-02-2025
+Suresh T,suresh.t@example.com,PYTHON ,pending,08-02-2025
+Kavitha,kavitha@example.com,data science,ENROLLED,10-02-2025
+Rajesh K,rajesh.k@example.com,Python,enrolled,12-02-2025
+Meena P,,machine learning,enrolled,14-02-2025
+  john mathew, john.mathew@EXAMPLE.com,python,ENROLLED,18-02-2025
+Arun V,arun.v@example.com, Data Science,cancelled,20-02-2025
+Nisha R,nisha.r@example.com ,PYTHON,Enrolled,22-02-2025
+Vijay S,vijay.s@example.com,machine learning ,COMPLETED,25-02-2025
+Lakshmi,lakshmi@example.com,data science, enrolled ,28-02-2025
+Priya S,PRIYA.S@example.com ,Machine Learning,ENROLLED,15-01-2025
+Gokul M,gokul.m@example.com,python,pending,03-03-2025
+Divya N,divya.n@example.com, DATA SCIENCE ,enrolled,06-03-2025
+Manoj K,manoj.k@example.com,Python,ENROLLED,09-03-2025
+Sanjay,sanjay.example.com,machine learning,enrolled,11-03-2025

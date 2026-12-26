@@ -1,0 +1,136 @@
+{
+  "name": "Gmail Automation",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -384,
+        -16
+      ],
+      "id": "1c5a8199-e660-44ac-bbbb-8644cc480635",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1ja0r8bbOSl6LsX1UfnX5SRWedcKB1lOnb5ojQeOUZGs",
+          "mode": "list",
+          "cachedResultName": "Course_Status_Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ja0r8bbOSl6LsX1UfnX5SRWedcKB1lOnb5ojQeOUZGs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1143605744,
+          "mode": "list",
+          "cachedResultName": "Course Status",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ja0r8bbOSl6LsX1UfnX5SRWedcKB1lOnb5ojQeOUZGs/edit#gid=1143605744"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -160,
+        -16
+      ],
+      "id": "07dd58f8-dfdd-4971-a3f0-7ce3cb8a1a9f",
+      "name": "Get row(s) in sheet",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "mgriz52G8OhdzzZg",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst rows = $input.all()\n  .map(item => item.json)\n  .filter(row => row.Name || row.Course || row.Status);\n\n// Stop if there are no valid records\nif (rows.length === 0) {\n  return [];\n}\n\nconst message = rows.map((row, index) => {\n  return `${index + 1}. Name: ${row.Name}\nCourse: ${row.Course}\nStatus: ${row.Status}`;\n}).join('\\n\\n');\n\nreturn [\n  {\n    json: {\n      subject: `Course Status Summary - ${rows.length} Records`,\n      body: `Hi,\n\nHere is the latest course status summary:\n\n${message}\n\nRegards,\nYour Automation Bot`\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        64,
+        -16
+      ],
+      "id": "25d97e84-4944-418a-814c-5d07bbb4f6a1",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "sendTo": "bhargavi@example.com",
+        "subject": "={{ $json.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        288,
+        -16
+      ],
+      "id": "f3caef4d-d827-4302-8b00-446ca8d607c1",
+      "name": "Send a message",
+      "webhookId": "4e4a2913-1c47-4555-9c3e-40edd3543ba1",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "P48ZifaS75FxXJLQ",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ea7864dc-8d94-4849-9b4a-973ea37cf4c4",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "af5aef0c0d23f84b2866c9a979974649ea418f949848322c024aeffcd5a15988"
+  },
+  "nodeGroups": [],
+  "id": "MmxJItBYkwo4SeDg",
+  "tags": []
+}

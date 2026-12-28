@@ -1,0 +1,85 @@
+
+{
+  "source": "https://agritech.tnau.ac.in/expert_system/paddy/Schemes.html",
+  "counting_rule": "Count each top-level named scheme or programme once. Do not count benefits, demonstrations, training activities or components as separate schemes.",
+  "categories": [
+    {
+      "category_id": "TN",
+      "category_name": "Tamil Nadu State Schemes",
+      "schemes": [
+        {
+          "scheme_id": "TN001",
+          "scheme_name": "Seed Multiplication Scheme of Paddy"
+        },
+        {
+          "scheme_id": "TN002",
+          "scheme_name": "Macro Management Mode Schemes - Cereals Development Programme - Paddy"
+        },
+        {
+          "scheme_id": "TN003",
+          "scheme_name": "Tamil Nadu Agricultural Modernization and Water Bodies Restoration Management (IAMWARM)"
+        },
+        {
+          "scheme_id": "TN004",
+          "scheme_name": "Seed Village Scheme"
+        },
+        {
+          "scheme_id": "TN005",
+          "scheme_name": "National Food Security Mission - Rice"
+        },
+        {
+          "scheme_id": "TN006",
+          "scheme_name": "Agricultural Mechanisation Programme"
+        },
+        {
+          "scheme_id": "TN007",
+          "scheme_name": "Land Development Scheme"
+        },
+        {
+          "scheme_id": "TN008",
+          "scheme_name": "National Agriculture Development Programme (NADP)"
+        },
+        {
+          "scheme_id": "TN009",
+          "scheme_name": "Rain Water Harvesting and Runoff Management Programme"
+        },
+        {
+          "scheme_id": "TN010",
+          "scheme_name": "Replacement of Old Pumpsets with New Pumpsets"
+        }
+      ]
+    },
+    {
+      "category_id": "CENTRAL",
+      "category_name": "Central Schemes",
+      "schemes": [
+        {
+          "scheme_id": "CS001",
+          "scheme_name": "Institutional Credit Facilities",
+          "components": [
+            "Crop Loan",
+            "Produce Marketing Loan",
+            "Kisan Credit Card Scheme (KCCS)",
+            "Agricultural Term Loan"
+          ]
+        },
+        {
+          "scheme_id": "CS002",
+          "scheme_name": "Integrated Cereal Development Programme (ICDP) - Rice"
+        },
+        {
+          "scheme_id": "CS003",
+          "scheme_name": "Minikit Programme for Rice"
+        },
+        {
+          "scheme_id": "CS004",
+          "scheme_name": "Minimum Support Price Scheme"
+        },
+        {
+          "scheme_id": "CS005",
+          "scheme_name": "National Agricultural Insurance Scheme (NAIS)"
+        }
+      ]
+    }
+  ]
+}
